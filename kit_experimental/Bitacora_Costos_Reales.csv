@@ -1,0 +1,7 @@
+Sujeto_ID,Fecha,Hora_Inicio,Hora_Fin,Horas_Efectivas,Tarea_ID,Descripcion_Tarea,Obstaculo_Identificado,Mitigacion_Aplicada,Costo_Diario_Incurrido,Costo_Acumulado
+SUJETO-001,2026-07-01,08:30,12:30,4.0,WBS-1.1,Crear estructura base y base de datos contable,Ninguno,Ninguna,100.00,100.00
+SUJETO-001,2026-07-01,14:00,17:00,3.0,WBS-1.2,Implementar validador de RUC / Cedula,El algoritmo de validacion SRI fallaba en RUCs juridicos,Depuracion del modulo 10 modulo 11,75.00,175.00
+SUJETO-001,2026-07-02,09:00,13:00,4.0,WBS-2.1,CRUD de Proveedores e interfaz,Falta de estilizacion responsiva,Refactorizacion de CSS,100.00,275.00
+SUJETO-001,2026-07-02,14:00,18:00,4.0,WBS-2.2,Formulario de Compras e integracion de IVA,Imprevisto en el calculo de retenciones base 0%,Correccion en el switch-case de calculo fiscal,100.00,375.00
+SUJETO-001,2026-07-03,08:00,13:00,5.0,WBS-3.1,Generacion del XML segun XSD de SRI,Errores de parseo en caracteres especiales (tildes),Implementacion de codificacion UTF-8 y CDATA en XML,125.00,500.00
+SUJETO-001,2026-07-03,14:00,17:00,3.0,WBS-4.1,Pruebas unitarias de descarga XML y despliegue local,Incompatibilidad en navegador antiguo,Ajuste de Polyfills JS,75.00,575.00

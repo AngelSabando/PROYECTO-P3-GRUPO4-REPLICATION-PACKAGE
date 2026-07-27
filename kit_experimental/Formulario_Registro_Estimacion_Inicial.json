@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Formulario de Registro de Estimación Inicial (Cp)",
+  "description": "Plantilla estándar para capturar el perfil de los desarrolladores y el desglose detallado de su presupuesto estimado.",
+  "type": "object",
+  "properties": {
+    "sujeto_id": {
+      "type": "string",
+      "description": "Código identificador asignado por el investigador (ej. SUJETO-001)"
+    },
+    "fecha_estimacion": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de elaboración de la estimación en formato AAAA-MM-DD"
+    },
+    "tratamiento": {
+      "type": "string",
+      "enum": ["A", "B"],
+      "description": "A: Control (Esfuerzo Tradicional), B: Experimental (VBSE)"
+    },
+    "perfil_desarrollador": {
+      "type": "object",
+      "properties": {
+        "anios_experiencia": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Años de experiencia profesional en desarrollo de software"
+        },
+        "tecnologias_dominio": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Lenguajes o frameworks principales a utilizar en la solución"
+        },
+        "tarifa_hora_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Costo por hora cobrado habitualmente por el desarrollador"
+        }
+      },
+      "required": ["anios_experiencia", "tecnologias_dominio", "tarifa_hora_usd"]
+    },
+    "desglose_estimacion": {
+      "type": "object",
+      "properties": {
+        "tareas_wbs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id_tarea": { "type": "string", "description": "Código de la tarea en la EDT" },
+              "nombre_tarea": { "type": "string" },
+              "horas_estimadas_base": { "type": "number", "minimum": 0 }
+            },
+            "required": ["id_tarea", "nombre_tarea", "horas_estimadas_base"]
+          }
+        },
+        "total_horas_base": {
+          "type": "number",
+          "description": "Suma total de horas base de desarrollo"
+        }
+      },
+      "required": ["tareas_wbs", "total_horas_base"]
+    },
+    "tratamiento_a_esfuerzo": {
+      "type": "object",
+      "description": "Sección exclusiva para el Grupo Control (Tratamiento A)",
+      "properties": {
+        "margen_contingencia_porcentaje": {
+          "type": "number",
+          "default": 15,
+          "description": "Porcentaje de colchón financiero por imprevistos técnicos"
+        },
+        "monto_contingencia_usd": {
+          "type": "number",
+          "description": "Cálculo en dólares: (Horas Base * Tarifa) * Margen / 100"
+        }
+      }
+    },
+    "tratamiento_b_vbse": {
+      "type": "object",
+      "description": "Sección exclusiva para el Grupo Experimental (Tratamiento B)",
+      "properties": {
+        "factores_multiplicadores_rnf": {
+          "type": "object",
+          "properties": {
+            "seguridad_datos": { "type": "number", "minimum": 1.0, "maximum": 1.5, "default": 1.0 },
+            "facilidad_uso_ux": { "type": "number", "minimum": 1.0, "maximum": 1.5, "default": 1.0 },
+            "rendimiento_latencia": { "type": "number", "minimum": 1.0, "maximum": 1.5, "default": 1.0 }
+          }
+        },
+        "horas_estimadas_ajustadas": {
+          "type": "number",
+          "description": "Horas Totales Base modificadas por los multiplicadores RNF"
+        },
+        "analisis_business_case": {
+          "type": "object",
+          "properties": {
+            "beneficio_anual_cliente_usd": { "type": "number", "default": 4000.0 },
+            "costo_mantenimiento_anual_usd": { "type": "number", "default": 600.0 },
+            "tasa_descuento_anual": { "type": "number", "default": 0.10 },
+            "vpn_calculado_3_anios": { "type": "number", "description": "Valor Presente Neto calculado a 3 años" },
+            "roi_calculado_porcentaje": { "type": "number", "description": "Retorno de inversión calculado" }
+          },
+          "required": ["vpn_calculado_3_anios", "roi_calculado_porcentaje"]
+        }
+      }
+    },
+    "costo_planificado_final_cp": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Costo total final cotizado y planificado para el proyecto ($C_p$)"
+    }
+  },
+  "required": ["sujeto_id", "fecha_estimacion", "tratamiento", "perfil_desarrollador", "desglose_estimacion", "costo_planificado_final_cp"]
+}
